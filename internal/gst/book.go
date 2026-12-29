@@ -94,6 +94,10 @@ func (b *Book) Check() error {
 		if e.ID == "" || seen[e.ID] {
 			return fmt.Errorf("entry %d has a missing or repeated id %q", i+1, e.ID)
 		}
+		// A counter behind its entries would hand out an id already used on the next write.
+		if n, err := strconv.Atoi(strings.TrimPrefix(e.ID, "E")); err != nil || n > b.Seq {
+			return fmt.Errorf("entry %s is numbered past the file's entry counter (%d)", e.ID, b.Seq)
+		}
 		seen[e.ID] = true
 		switch e.Kind {
 		case EInvoice:

@@ -315,3 +315,68 @@ func TestCheckRefusesDamage(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Reviewer, 29 Dec 2026: each test below failed before its fix.
+
+// Rule 46(e) asks for an unregistered buyer's name and address when the
+// value of taxable supply is Rs 50,000 or more; exempt lines are not taxable supply.
+func TestB2CDetailsCountTaxableSupplyOnly(t *testing.T) {
+	in := inv("", line("69139000", "x10-152", "40", "500"), line("69120010", "h13-20", "30", "1000"))
+	in.Buyer.Name, in.Buyer.Addr = "", ""
+	v := MakeInvoice(in, env())
+	if v.DocType != "Invoice-cum-bill of supply" || has(v.Errors, "Rule 46(e)") || !v.Ready {
+		t.Fatalf("Rs 30,000 taxable + Rs 20,000 exempt needs no buyer details: %s %v", v.DocType, v.Errors)
+	}
+	in.Lines[1].Qty = "50" // Rs 50,000 taxable
+	if v := MakeInvoice(in, env()); !has(v.Errors, "Rule 46(e)") {
+		t.Fatalf("Rs 50,000 of taxable supply needs the buyer's name and address: %v", v.Errors)
+	}
+}
+
+// One year from 29 February is 28 February, never 1 March.
+func TestJobWorkLimitFromLeapDay(t *testing.T) {
+	for in, want := range map[[2]string]string{
+		{"2024-02-29", "1"}: "2025-02-28", {"2024-02-29", "3"}: "2027-02-28", {"2024-02-29", "4"}: "2028-02-29",
+		{"2025-12-31", "1"}: "2026-12-31", {"2026-03-01", "1"}: "2027-03-01",
+	} {
+		n := map[string]int{"1": 1, "3": 3, "4": 4}[in[1]]
+		if got := AddYears(in[0], n); got != want {
+			t.Errorf("AddYears(%s, %d) = %s, want %s", in[0], n, got, want)
+		}
+	}
+	in := challan(PurposeJobWork, ClassInputs, 33, line("5810", "h13-16", "10", "500"))
+	in.Date = "2024-02-29"
+	if c := MakeChallan(in, env()); c.ReturnBy != "2025-02-28" {
+		t.Fatalf("inputs sent on 29 Feb 2024 are due back by 28 Feb 2025, got %s", c.ReturnBy)
+	}
+}
+
+// A file whose entry counter is behind its entries would reuse an id on the
+// next write and then refuse to open; it is refused at start-up instead.
+func TestCheckRefusesCounterBehindEntries(t *testing.T) {
+	b := book(t)
+	if _, _, err := b.IssueInvoice(inv(ka2, line("4420", "h13-05", "1", "1000")), now); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(b)
+	var x Book
+	if err := json.Unmarshal([]byte(strings.Replace(string(raw), `"seq":1`, `"seq":0`, 1)), &x); err != nil {
+		t.Fatal(err)
+	}
+	x.Normalise()
+	if err := x.Check(); err == nil || !strings.Contains(err.Error(), "entry counter") {
+		t.Fatalf("a counter behind the entries must be refused, got %v", err)
+	}
+}
+
+// An exhibition challan has no limit in this tool's data; it must not say the law has none.
+func TestExhibitionClockDoesNotClaimNoLegalLimit(t *testing.T) {
+	b := book(t)
+	if _, _, err := b.IssueChallan(challan(PurposeExhibition, "", 29, line("5810", "h13-16", "10", "500")), now); err != nil {
+		t.Fatal(err)
+	}
+	c := b.Register(now)[0].Clock
+	if c.State != "none" || strings.Contains(c.Text, "No legal return limit") || !strings.Contains(c.Text, "This tool holds no return limit") {
+		t.Fatalf("%+v", c)
+	}
+}

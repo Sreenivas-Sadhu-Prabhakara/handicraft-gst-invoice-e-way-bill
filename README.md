@@ -29,7 +29,7 @@ Every statutory figure is a parameter in `internal/gst/params.go`. Each is shown
 | Notification 10/2025-CT(Rate), from 22 Sep 2025 (replaced 2/2017) | Exempt rows S.No. 124, 125, 126, 144, 145 (khadi via KVIC outlets only), 151, 152 | https://taxguru.in/goods-and-service-tax/gst-exemption-list-updated-key-goods-tax-free-wef-22nd-sep-2.html | 29 Dec 2026 |
 | Rate rationalisation, 22 Sep 2025 | 12% and 28% never offered; typed, they are questioned | law check of 22 Dec 2026 (https://www.simpletaxindia.net/2026/12/next-gen-gst-20-december-2026-process.html) | 22 Dec 2026 |
 | CGST Rules 46, 46A, 49, 55 | Document type; numbers of up to 16 characters, unique per financial year | rule text, as this tool reads it | — |
-| CGST Rule 46(e), unregistered buyer from Rs 50,000 | Name and address required. **Unverified: check current rules** (not from a source opened for this tool) | — | — |
+| CGST Rule 46(e), unregistered buyer from Rs 50,000 of taxable supply | Name and address required; exempt and nil lines are not counted. **Unverified: check current rules** (not from a source opened for this tool) | — | — |
 | IGST Act section 16 / 7(5)(b) | Zero-rated only for export and SEZ; SEZ always inter-State | Act text, as this tool reads it | — |
 | Notification 78/2020-CT, from 1 Apr 2021 | 4 HSN digits on B2B invoices up to Rs 5 crore last year, 6 above | https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf (PIB release and summaries; the Gazette text was not opened) | 29 Dec 2026 |
 | Notification 13/2020-CT as amended by 10/2023-CT | IRN needed when turnover in any year from 2017-18 exceeded Rs 5 crore | https://www.dhruvaadvisors.com/wp-content/uploads/2026/11/57th-GST-Council-Meeting.pdf | 22 Dec 2026 |

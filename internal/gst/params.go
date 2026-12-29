@@ -90,7 +90,7 @@ var Sources = []Source{
 	{"hsnSplitAbove", "Turnover above which 6 HSN digits are needed (Rs)", "Notification 78/2020-Central Tax of 15 Oct 2020; the test is the preceding financial year's turnover. B2C wording read only in summaries", "2021-04-01", srcHSN, false, false},
 	{"hsnDigitsSmall", "HSN digits on B2B invoices, turnover up to that figure", "Notification 78/2020-Central Tax of 15 Oct 2020; the test is the preceding financial year's turnover. B2C wording read only in summaries", "2021-04-01", srcHSN, false, false},
 	{"hsnDigitsLarge", "HSN digits on every invoice, turnover above that figure", "Notification 78/2020-Central Tax of 15 Oct 2020; the test is the preceding financial year's turnover. B2C wording read only in summaries", "2021-04-01", srcHSN, false, false},
-	{"b2cDetailsFrom", "Unregistered buyer's name and delivery address needed on an invoice of (Rs)", "CGST Rule 46(e), from this tool's reading of the rule, not a source opened for it: check current rules", "", "", false, true},
+	{"b2cDetailsFrom", "Unregistered buyer's name and delivery address needed when the taxable supply on an invoice is (Rs)", "CGST Rule 46(e), from this tool's reading of the rule, not a source opened for it: check current rules", "", "", false, true},
 	{"ewbAbove", "E-way bill needed when consignment value including tax exceeds (Rs)", "CGST Rule 138(1)", "2018-04-01", cbicRule138, false, false},
 	{"kmPerDay", "Km per day of e-way bill validity, normal cargo", "CGST Rule 138(10)", "2021-01-01", cbicRule138, false, false},
 	{"odcKmPerDay", "Km per day, over-dimensional cargo or a ship leg", "CGST Rule 138(10)", "2021-01-01", cbicRule138, false, false},

@@ -82,14 +82,19 @@ type Challan struct {
 func (c *Challan) errf(f string, a ...any)  { c.Errors = append(c.Errors, fmt.Sprintf(f, a...)) }
 func (c *Challan) warnf(f string, a ...any) { c.Warnings = append(c.Warnings, fmt.Sprintf(f, a...)) }
 
-// AddYears is the same calendar date years later; 29 February lands on
-// 1 March, as Go's date arithmetic normalises it.
+// AddYears is the same calendar date years later. 29 February, in a year
+// with none, lands on 28 February: the earlier day, so a legal limit is
+// never shown a day later than it can be.
 func AddYears(day string, years int) string {
 	t, err := ParseDay(day)
 	if err != nil {
 		return ""
 	}
-	return t.AddDate(years, 0, 0).Format("2006-01-02")
+	u := t.AddDate(years, 0, 0)
+	if u.Day() != t.Day() {
+		u = u.AddDate(0, 0, -u.Day())
+	}
+	return u.Format("2006-01-02")
 }
 
 // MakeChallan checks a challan and works it out, with the e-way bill test
@@ -232,7 +237,7 @@ func ClockAt(c Challan, backOn string, warnDays int, now time.Time) JobClock {
 	case backOn != "":
 		j.State, j.Text = "back", "All goods recorded back on "+backOn+"."
 	case c.ReturnBy == "":
-		j.State, j.Text = "none", "No legal return limit for these goods."
+		j.State, j.Text = "none", "This tool holds no return limit for these goods. Goods left with a buyer on approval, or sold, still need an invoice."
 		if c.Purpose == PurposeJobWork {
 			j.Text = "No legal return limit: moulds, dies, jigs, fixtures and tools."
 		}

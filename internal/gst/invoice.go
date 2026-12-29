@@ -436,8 +436,9 @@ func MakeInvoice(in InvoiceInput, env Env) Invoice {
 		}
 	}
 
-	// Unregistered buyer at Rs 50,000 or more: name, address and State.
-	if !registered && !export && v.Totals.Taxable >= p.B2CDetailsFrom && (strings.TrimSpace(b.Name) == "" || strings.TrimSpace(b.Addr) == "") {
+	// Unregistered buyer at Rs 50,000 or more of taxable supply: name, address and State.
+	// Rule 46(e) counts the taxable supply, so exempt and nil lines are left out.
+	if !registered && !export && v.Totals.Taxable-v.Totals.NonTaxed >= p.B2CDetailsFrom && (strings.TrimSpace(b.Name) == "" || strings.TrimSpace(b.Addr) == "") {
 		v.errf("an unregistered buyer's name and delivery address must be on an invoice of Rs %s or more (CGST Rule 46(e), as this tool reads it: check current rules)", p.B2CDetailsFrom)
 	}
 
