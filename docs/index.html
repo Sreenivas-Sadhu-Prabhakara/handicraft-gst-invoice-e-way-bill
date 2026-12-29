@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Handicraft GST Invoice &amp; E-Way Bill · Open MSME</title>
+<meta name="description" content="A free, offline tool for Indian craft sellers that issues GST invoices, bills of supply and delivery challans, offers every handicraft rate row that fits an HSN on the date of supply, and says whether an IRN and an e-way bill are needed.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Craft GST &amp; E-Way Bill <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Handicrafts · India</p>
+    <h1>GST invoices, bills of supply and e-way bills for craft goods</h1>
+    <p class="lede">One HSN can carry two answers. Under 6913 a ceramic statuette is 5% and a clay idol is exempt. Under 4420 a carved wooden elephant is 5% and a wooden deity is exempt. This tool shows every row that fits and makes you choose. It never picks for you. It then works out the document, the tax, whether you need an IRN, and whether the goods need an e-way bill on their way to the mela or the job worker.</p>
+    <div class="who">
+      <span class="pill">GST-registered craft wholesalers, exporters, exhibition sellers</span>
+      <span class="pill reg">Notifications 13/2025 and 10/2025 · CGST Rules 46, 46A, 49, 55, 138 · CGST Act s.143</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Rate by HSN and date, chosen by you.</strong> The tool ships with the 39 rows of the handicraft rate notification (13/2025, from 22 September 2025), plus the craft-related entries of the exemption notification (10/2025): khadi yarn and Gandhi topi, khadi fabric sold through KVIC outlets, earthen pots and clay lamps, clay idols, wooden or stone deities, and leaf and grass goods. Type an HSN and you see every row whose code fits it on the date of supply, with the row's condition and its source. A supply dated before 22 September 2025 is told the table does not cover it. An HSN outside the table is told it is "not in this tool's data". Neither is ever treated as exempt.</p>
+    <p><strong>The right document.</strong> All lines taxable makes a tax invoice. All lines exempt makes a bill of supply, with no tax charged. A mix sold to an unregistered buyer makes an invoice-cum-bill of supply. A mix sold to a registered buyer is refused, and you are told to issue two documents. A domestic nil line is called <em>exempt</em>. <em>Zero-rated</em> is used only for exports and supplies to an SEZ, and the LUT version of those needs your LUT reference and prints the endorsement.</p>
+    <p><strong>CGST and SGST, or IGST.</strong> The split follows the place of supply, not the buyer's address. A supply to an SEZ unit is always IGST, even inside your own State.</p>
+    <p><strong>IRN or not.</strong> You enter your highest turnover in any year from 2017-18. Above Rs 5 crore, an invoice to a registered buyer or an export needs an IRN, and the register shows it as <em>not valid</em> until you record the IRN from the IRP. If you have not entered the turnover, the tool says it cannot tell, and it will not issue the invoice.</p>
+    <p><strong>E-way bill or not, and for how long.</strong> The Rule 138 test runs on every invoice and challan. The value includes tax and leaves out exempt goods. Goods going to a job worker in another State need a bill at any value. A value of exactly Rs 50,000 is not over the limit, and the tool says so. When you record the bill the portal gave you, it works out the expiry: midnight-ended days, one per 200 km, and the eight-hour extension window.</p>
+    <p><strong>Challans for melas and job work.</strong> A delivery challan moves goods without a sale. For job work it runs the section 143 clock beside your own due-back date: inputs must be back within one year, capital goods within three, and moulds, dies and tools have no limit. An exhibition in another State brings a reminder that selling there needs casual registration in that State.</p>
+    <p><strong>A register that cannot be rewritten.</strong> Issued documents cannot be edited or deleted. A wrong one is cancelled by a new entry with a reason, it stays visible, and its number stays used for that financial year. Numbers are unique per GSTIN and financial year, ignoring case, and look-alikes such as INV/7 beside INV-7 are warned of. Each line keeps a copy of the rate row it was issued under, so a later change to the table cannot rewrite an old invoice.</p>
+    <p><strong>Nothing issues on an unchecked figure.</strong> Every seeded row starts as "not yet checked", and the statutory figures start unconfirmed. Until you have checked the ones a document uses against the notification, the document is a DRAFT and cannot be issued.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>The business, buyer and numbers below are invented for illustration. Kala Crafts in Bengaluru (Karnataka) invoices a registered shop in Chennai (Tamil Nadu). Its highest turnover in any year is Rs 1.2 crore.</p>
+    <pre tabindex="0">Line  Goods                           HSN        Qty  Price      Taxable     Row            IGST
+1     Carved rosewood elephant         4420        12  2,350.00   28,200.00   5% (S.No. 5)   1,410.00
+2     Hand-embroidered cushion cover   5810        40    325.50   13,020.00   5% (S.No. 16)    651.00
+3     Silver filigree brooch           7113 11 10   6  1,875.25   11,251.50   3% (S.No. 26)    337.55
+                                                                  ---------                 --------
+                                                                  52,471.50                 2,398.55
+Invoice total                                                                              54,870.05
+
+Line 3 by hand: 11,251.50 x 3% = 337.545, rounded half a paisa up = 337.55.
+Karnataka to Tamil Nadu is inter-State, so IGST.
+IRN: Rs 1.2 crore is not above Rs 5 crore, so not needed.
+E-way bill: 54,870.05 including tax is above Rs 50,000, so needed.
+Recorded at 350 km, generated 29 Dec 05:00: 350/200 rounds up to 2 days,
+valid to 31 Dec 23:59:59; extension window 31 Dec 15:59:59 to 1 Jan 07:59:59.</pre>
+    <p>Line 1 offered two rows for HSN 4420: the 5% wooden statuette row and the exempt "deities made of stone, marble or wood" row. Kala Crafts chose the first, because an elephant ornament is not a deity. That choice is yours to make, and the tool will not make it for you.</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>Notification 13/2025-Central Tax (Rate) and 13/2025-Integrated Tax (Rate)</strong>, 17 September 2025, in force from 22 September 2025: the handicraft rate table, 5% for 37 rows and 3% for silver filigree and handmade imitation jewellery.</li>
+      <li><strong>Notification 10/2025-Central Tax (Rate)</strong>, in force from 22 September 2025, which replaced 2/2017: exemption serials 124, 125, 126, 144, 145, 151 and 152.</li>
+      <li><strong>CGST Rules 46, 46A, 49 and 55</strong>: tax invoice, invoice-cum-bill of supply, bill of supply, delivery challan. Numbers up to 16 characters, unique in a financial year.</li>
+      <li><strong>Notification 78/2020-Central Tax</strong>: HSN digits on an invoice, by last year's turnover.</li>
+      <li><strong>Notification 13/2020-Central Tax as amended by 10/2023-Central Tax</strong>: e-invoicing above Rs 5 crore. The <strong>GSTN advisory</strong> on the 30-day reporting limit applies at Rs 10 crore and above.</li>
+      <li><strong>CGST Rule 138</strong>: the Rs 50,000 limit, the job-work proviso, validity under Rule 138(10), and exempt goods under Rule 138(14)(e).</li>
+      <li><strong>CGST Act section 143</strong>: the job-work return limits.</li>
+    </ul>
+    <p>Each figure, its source and its date are listed in the tool's Settings and in the README.</p>
+
+    <h2>Install &amp; run</h2>
+    <pre tabindex="0"># needs Go 1.25 or later; standard library only
+go build -o handicraft-gst-invoice-e-way-bill .
+./handicraft-gst-invoice-e-way-bill
+# then open http://127.0.0.1:8080
+
+# a different port or data file
+./handicraft-gst-invoice-e-way-bill -addr 127.0.0.1:8378 -data ~/craft-register.json
+
+# the tests
+go test ./...</pre>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>Everything is kept in one JSON file on your machine: your GSTIN, your buyers' names, addresses and GSTINs, every document and every IRN and e-way bill number. The file is written with owner-only permissions (0600), so anyone who can log in as you on that computer, or who has a copy of the file, can read it. Nothing is sent anywhere. The tool does not talk to the IRP or the e-way bill portal: you generate the IRN and the bill there and copy them in.</p>
+
+    <h2>What it does not do</h2>
+    <div class="note">
+      <ul>
+        <li>It does not generate an IRN or an e-way bill, and it does not upload anything. The e-way bill working sheet is this tool's own layout, for copying into the portal by hand, and not the portal's form or upload format.</li>
+        <li>The printed invoice layout is this tool's own, built from the particulars the rules ask for. Check it against the current rule before relying on it.</li>
+        <li>It carries no general rate schedule (Notification 9/2025). Goods outside the handicraft table need a rate you type, with its source. A machine-made article under a handicraft HSN is not covered by the handicraft row.</li>
+        <li>The seeded rows were read from a TaxGuru reproduction of the notifications, not the Gazette. The HSN of handicraft row 12 (handmade carpets) was not legible in the source and is taken as chapter 57. Whether any handloom fabric other than khadi is exempt was not checked.</li>
+        <li>State limits for e-way bills inside a State are not built in. Enter your State's under Settings, with its source.</li>
+        <li>It does not track e-way bill extensions or Part B updates. The <a href="https://sreenivas-sadhu-prabhakara.github.io/e-way-bill-generator-validity-extension/">e-way bill validity and extension tracker</a> does. It does not prepare Form ITC-04, credit or debit notes, composition bills, reverse charge or round-off.</li>
+        <li>Nothing here makes you compliant. It checks what you give it against the rules it names.</li>
+      </ul>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

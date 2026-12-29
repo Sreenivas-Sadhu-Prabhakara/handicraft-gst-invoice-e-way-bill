@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Handicraft GST Invoice &amp; E-Way Bill · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar noprint">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Craft GST &amp; E-Way Bill <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap noprint" id="app">
+
+  <section class="hero">
+    <p class="eyebrow">Handicrafts · India</p>
+    <h1>GST invoices, bills of supply and challans for craft goods, with the e-way bill test</h1>
+    <p class="lede">Pick the HSN and the tool shows every rate-table row that fits it on the date of supply. Carved wood at 5%, silver filigree at 3%, clay idols and khadi through KVIC outlets exempt. You choose the row that describes the goods. The tool then tells you the document type, the tax split, whether you need an IRN, and whether the consignment needs an e-way bill and for how long.</p>
+    <div class="who">
+      <span class="pill">Craft wholesalers, exporters, mela sellers</span>
+      <span class="pill reg">Notifications 13/2025 · 10/2025 · CGST Rules 46, 49, 55, 138 · s.143</span>
+      <span class="pill">Runs on your machine, sends nothing</span>
+    </div>
+    <p class="hint" id="data-file"></p>
+  </section>
+
+  <div class="gate" id="gate" hidden></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="invoice" aria-pressed="true">Invoice</button>
+    <button type="button" data-tab="challan" aria-pressed="false">Move goods</button>
+    <button type="button" data-tab="register" aria-pressed="false">Register</button>
+    <button type="button" data-tab="rates" aria-pressed="false">HSN &amp; rates</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── invoice ───────── -->
+  <section class="card panel" id="panel-invoice">
+    <h2>New invoice or bill of supply</h2>
+    <p class="hint">The document type follows from the lines: all taxable makes a tax invoice, all exempt a bill of supply, and a mix sold to an unregistered buyer an invoice-cum-bill of supply. Nothing is saved until you press Issue, and once issued an invoice cannot be edited, only cancelled.</p>
+    <form id="inv-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="i-number">Invoice number <span class="hint">up to 16 characters</span></label>
+          <div class="inp"><input type="text" id="i-number" maxlength="16" placeholder="KC/26-27/001" required></div>
+          <button class="btn ghost small" type="button" id="i-next">Suggest next number</button></div>
+        <div class="field"><label for="i-date">Invoice date</label><div class="inp"><input type="date" id="i-date" required></div></div>
+        <div class="field"><label for="i-supply">Date of supply <span class="hint">if different; it picks the rate</span></label><div class="inp"><input type="date" id="i-supply"></div></div>
+      </div>
+      <div class="field"><label for="i-kind">Kind of supply</label><select id="i-kind"></select></div>
+      <div class="field" id="i-lut-field" hidden><label for="i-lut">LUT or bond reference <span class="hint">ARN and the financial year it covers</span></label><div class="inp"><input type="text" id="i-lut" placeholder="AD2903260000000 for 2026-27"></div></div>
+      <h3 class="sub">Buyer</h3>
+      <div class="row2">
+        <div class="field"><label for="i-bgstin">Buyer GSTIN <span class="hint">blank for an unregistered buyer or an export</span></label><div class="inp"><input type="text" id="i-bgstin" maxlength="20" placeholder="33ABCDE1234F1Z5"></div></div>
+        <div class="field"><label for="i-bname">Buyer name</label><div class="inp"><input type="text" id="i-bname"></div></div>
+      </div>
+      <div class="field"><label for="i-baddr">Buyer address <span class="hint">and delivery address if different</span></label><div class="inp"><input type="text" id="i-baddr"></div></div>
+      <div class="row2">
+        <div class="field"><label for="i-bstate">Buyer's State <span class="hint">read from the GSTIN when there is one</span></label><select id="i-bstate"></select></div>
+        <div class="field"><label for="i-pos">Place of supply <span class="hint">where the goods are delivered</span></label><select id="i-pos"></select></div>
+      </div>
+      <h3 class="sub">Lines</h3>
+      <div id="i-lines"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="i-add">Add a line</button>
+        <button class="btn primary" type="button" id="i-check">Work it out</button>
+      </div>
+    </form>
+    <div id="i-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ───────── challan ───────── -->
+  <section class="card panel" id="panel-challan" hidden>
+    <h2>Send goods to an exhibition or a job worker</h2>
+    <p class="hint">A delivery challan moves goods without a sale (CGST Rule 55), so no tax is charged on it. Tax is still worked out at each line's rate, because the e-way bill test counts the value with tax.</p>
+    <form id="ch-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="c-number">Challan number</label><div class="inp"><input type="text" id="c-number" maxlength="16" placeholder="DC/26-27/001"></div>
+          <button class="btn ghost small" type="button" id="c-next">Suggest next number</button></div>
+        <div class="field"><label for="c-date">Date the goods leave</label><div class="inp"><input type="date" id="c-date"></div></div>
+        <div class="field"><label for="c-due">Your own due-back date <span class="hint">optional</span></label><div class="inp"><input type="date" id="c-due"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-purpose">Why the goods move</label><select id="c-purpose"></select></div>
+        <div class="field" id="c-class-field" hidden><label for="c-class">What the goods are <span class="hint">decides the legal return limit</span></label>
+          <select id="c-class">
+            <option value="">— choose —</option>
+            <option value="inputs">Inputs, material to be worked on (1 year)</option>
+            <option value="capital">Capital goods (3 years)</option>
+            <option value="tools">Moulds, dies, jigs, fixtures, tools (no limit)</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="c-event">Exhibition, or job-work process</label><div class="inp"><input type="text" id="c-event" placeholder="Name of the mela, or 'hand embroidery'"></div></div>
+      <h3 class="sub">Goods go to</h3>
+      <div class="row2">
+        <div class="field"><label for="c-tgstin">GSTIN there <span class="hint">optional</span></label><div class="inp"><input type="text" id="c-tgstin" maxlength="20"></div></div>
+        <div class="field"><label for="c-tname">Job worker or venue</label><div class="inp"><input type="text" id="c-tname"></div></div>
+      </div>
+      <div class="field"><label for="c-taddr">Address</label><div class="inp"><input type="text" id="c-taddr"></div></div>
+      <div class="row3">
+        <div class="field"><label for="c-tplace">Town</label><div class="inp"><input type="text" id="c-tplace"></div></div>
+        <div class="field"><label for="c-tpin">PIN code</label><div class="inp"><input type="text" id="c-tpin" inputmode="numeric" maxlength="6"></div></div>
+        <div class="field"><label for="c-tstate">State</label><select id="c-tstate"></select></div>
+      </div>
+      <h3 class="sub">Goods</h3>
+      <div id="c-lines"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="c-add">Add a line</button>
+        <button class="btn primary" type="button" id="c-check">Work it out</button>
+      </div>
+    </form>
+    <div id="c-result" aria-live="polite"></div>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>Register</h2>
+    <p class="hint">Every document issued, newest first. Nothing here can be edited or deleted. A wrong document is cancelled, it stays visible, and its number is never used again. Statuses are worked out from the entries each time you open this tab.</p>
+    <div class="counts" id="reg-counts"></div>
+    <div id="reg-list"></div>
+    <p class="empty" id="reg-empty" hidden>Nothing issued yet.</p>
+  </section>
+
+  <!-- ───────── rates ───────── -->
+  <section class="card panel" id="panel-rates" hidden>
+    <h2>HSN and rate table</h2>
+    <p class="hint">Every seeded row comes from a published source, named beside it. It stays unchecked until you compare it with the notification yourself: a document that uses an unchecked row cannot be issued. Goods that are not in this table must be priced with a rate you type, and you must say where you read it.</p>
+    <div class="row2">
+      <div class="field"><label for="r-hsn">Look up an HSN</label><div class="inp"><input type="text" id="r-hsn" inputmode="numeric" placeholder="4420 or 6913 90 00"></div></div>
+      <div class="field"><label for="r-day">On the date of supply</label><div class="inp"><input type="date" id="r-day"></div></div>
+    </div>
+    <div id="r-found" aria-live="polite"></div>
+    <h3 class="sub">The whole table</h3>
+    <div id="r-table"></div>
+    <h3 class="sub">Add a row of your own</h3>
+    <form id="row-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="o-hsn">HSN codes <span class="hint">2, 4, 6 or 8 digits, commas between</span></label><div class="inp"><input type="text" id="o-hsn" placeholder="4421, 4421 91"></div></div>
+        <div class="field"><label for="o-goods">Goods it covers</label><div class="inp"><input type="text" id="o-goods"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="o-rate">Rate, per cent</label><div class="inp"><input type="text" id="o-rate" inputmode="decimal" placeholder="5"></div></div>
+        <div class="field check"><label><input type="checkbox" id="o-exempt"> Exempt (no rate)</label></div>
+        <div class="field"><label for="o-from">Applies from</label><div class="inp"><input type="date" id="o-from"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="o-notif">Notification</label><div class="inp"><input type="text" id="o-notif" placeholder="9/2025-Central Tax (Rate)"></div></div>
+        <div class="field"><label for="o-serial">Serial number</label><div class="inp"><input type="text" id="o-serial"></div></div>
+        <div class="field"><label for="o-to">Last date <span class="hint">optional</span></label><div class="inp"><input type="date" id="o-to"></div></div>
+      </div>
+      <div class="field"><label for="o-cond">Condition <span class="hint">optional</span></label><div class="inp"><input type="text" id="o-cond"></div></div>
+      <div class="field"><label for="o-source">Where you read it</label><div class="inp"><input type="text" id="o-source" placeholder="CBIC website, read 29 Dec 2026"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Add the row</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your business</h2>
+    <form id="prof-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="p-name">Trade name</label><div class="inp"><input type="text" id="p-name"></div></div>
+        <div class="field"><label for="p-gstin">Your GSTIN</label><div class="inp"><input type="text" id="p-gstin" maxlength="20"></div></div>
+      </div>
+      <div class="field"><label for="p-addr">Address</label><div class="inp"><input type="text" id="p-addr"></div></div>
+      <div class="row2">
+        <div class="field"><label for="p-max">Highest turnover in any year from 2017-18, Rs <span class="hint">decides e-invoicing; blank if you do not know</span></label><div class="inp"><input type="text" id="p-max" inputmode="decimal" placeholder="1,20,00,000"></div></div>
+        <div class="field"><label for="p-prev">Last financial year's turnover, Rs <span class="hint">decides HSN digits</span></label><div class="inp"><input type="text" id="p-prev" inputmode="decimal"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+
+    <h2 class="gap">Statutory figures</h2>
+    <p class="hint">Each figure, where it comes from, and the date it applies from. Change any of them to match the current rule. No document can be issued until you have confirmed the whole set, and changing a figure clears that confirmation.</p>
+    <div id="params-confirm"></div>
+    <form id="params-form" autocomplete="off">
+      <div id="params-list"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save figures</button></div>
+    </form>
+
+    <h2 class="gap">State limits for movement inside a State</h2>
+    <p class="hint">A State can set its own e-way bill limit for movement inside it. The tool ships with none, because none was checked. Add your State's, with the notification it comes from.</p>
+    <div id="limits-list"></div>
+    <form id="limit-form" autocomplete="off">
+      <div class="row3">
+        <div class="field"><label for="l-state">State</label><select id="l-state"></select></div>
+        <div class="field"><label for="l-limit">Limit, Rs</label><div class="inp"><input type="text" id="l-limit" inputmode="decimal"></div></div>
+        <div class="field"><label for="l-source">Source</label><div class="inp"><input type="text" id="l-source"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn ghost" type="submit">Add the State limit</button></div>
+    </form>
+  </section>
+
+  <section class="card panel related">
+    <h2>Related Open MSME tools</h2>
+    <p class="hint">These live elsewhere and do their own jobs. This tool does not repeat them.</p>
+    <ul class="links">
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/e-way-bill-generator-validity-extension/">E-way bill validity &amp; extension tracker</a>: extensions, Part B and reminders.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/first-export-documentation-kit/">First-export documentation kit</a>: shipping documents for an export.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/india-artisan-formalization-navigator/">India artisan formalization navigator</a>: registration, including for makers below the GST threshold.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/offline-mela-bazaar-pos/">Offline mela / bazaar POS</a>: the till at the stall.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/craft-fair-exhibition-application/">Craft fair &amp; exhibition application tracker</a>.</li>
+      <li><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All Open MSME tools</a></li>
+    </ul>
+  </section>
+</main>
+
+<div id="print" class="printonly"></div>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

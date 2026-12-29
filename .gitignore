@@ -1,0 +1,11 @@
+# the built binary
+/handicraft-gst-invoice-e-way-bill
+/handicraft-gst-invoice-e-way-bill.exe
+
+# your register: GSTINs, buyers, invoices. Never commit it
+*-data.json
+*-data.json.tmp-*
+
+.tmp/
+.DS_Store
+*.swp

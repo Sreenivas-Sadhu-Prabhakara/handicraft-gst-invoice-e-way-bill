@@ -1,0 +1,5 @@
+/* Handicraft GST Invoice & E-Way Bill: one accent, madder red. --tool fills
+   buttons (white text on it); --tool-text is the accent used as text colour. */
+:root{--tool:#9a3412;--tool-text:#9a3412}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--tool:#9a3412;--tool-text:#fdba74}}
+:root[data-theme="dark"]{--tool:#9a3412;--tool-text:#fdba74}
