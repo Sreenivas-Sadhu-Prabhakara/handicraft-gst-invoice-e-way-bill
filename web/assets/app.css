@@ -155,3 +155,8 @@ input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 
 .pdoc .pnote { font-size: 8pt; margin-top: 4mm; }
 .pdoc .psign { margin-top: 12mm; text-align: right; font-size: 9pt; }
 input[type=datetime-local] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); min-height: 44px; }
+
+/* Small amber text is mixed towards the ink so it keeps AA contrast on tinted
+   surfaces in both themes; links in small print are underlined (WCAG 1.4.1). */
+.chip.amber, .verdict.unknown .v, .msgs.draft .tagk, .stamp, .prm .src.unv { color: color-mix(in srgb, var(--warn) 62%, var(--ink)); }
+.src a, .rrow .src a, .prm .src a { text-decoration: underline; text-underline-offset: 2px; }
