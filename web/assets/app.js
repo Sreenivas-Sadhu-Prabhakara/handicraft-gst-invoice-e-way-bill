@@ -284,7 +284,7 @@
     box.appendChild(dt);
     add(box, msgs(v.errors, "bad", "FIX"), msgs(v.draft, "draft", "DRAFT"), msgs(v.warnings, "warn", "NOTE"));
     if (v.calc.length) {
-      box.appendChild(el("p", "hint", (v.intra ? "Intra-State: CGST and SGST, half the rate each." : "Inter-State or zero-rated: IGST.") +
+      box.appendChild(el("p", "hint", (v.intra ? "Intra-State: CGST and SGST, half the rate each." : v.kind === "domestic" ? "Inter-State: IGST." : "Zero-rated export or SEZ supply: IGST column" + (v.kind.indexOf("-lut") > 0 ? ", nil under LUT." : ", charged and refundable.")) +
         (v.placeState ? " Place of supply: " + (stateNames[v.placeState] || v.placeState) + "." : "")));
       add(box, calcLines(v.calc, v.intra), totalsBox(v.totals, v.intra));
     }
